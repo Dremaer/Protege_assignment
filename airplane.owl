@@ -1,0 +1,890 @@
+@prefix : <http://www.semanticweb.org/airplane/ontologies/example#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix swrl: <http://www.w3.org/2003/11/swrl#> .
+@prefix swrla: <http://swrl.stanford.edu/ontologies/3.3/swrla.owl#> .
+@prefix swrlb: <http://www.w3.org/2003/11/swrlb#> .
+@base <http://www.semanticweb.org/airplane/ontologies/example> .
+
+<http://www.semanticweb.org/airplane/ontologies/example> rdf:type owl:Ontology .
+
+#################################################################
+#    Annotation properties
+#################################################################
+
+###  http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled
+swrla:isRuleEnabled rdf:type owl:AnnotationProperty .
+
+
+#################################################################
+#    Object properties
+#################################################################
+
+###  hasComponent (Aircraft -> AircraftComponent)
+:hasComponent rdf:type owl:ObjectProperty ;
+              rdfs:domain :Aircraft ;
+              rdfs:range  :AircraftComponent .
+
+###  hasEngine (Aircraft -> Engine)
+:hasEngine rdf:type owl:ObjectProperty ;
+           rdfs:subPropertyOf :hasComponent ;
+           rdfs:domain :Aircraft ;
+           rdfs:range  :Engine .
+
+###  hasNavigationSystem (Aircraft -> NavigationSystem)
+:hasNavigationSystem rdf:type owl:ObjectProperty ;
+                     rdfs:subPropertyOf :hasComponent ;
+                     rdfs:domain :Aircraft ;
+                     rdfs:range  :NavigationSystem .
+
+###  hasAvionics (Aircraft -> AvionicsComponent)
+:hasAvionics rdf:type owl:ObjectProperty ;
+             rdfs:subPropertyOf :hasComponent ;
+             rdfs:domain :Aircraft ;
+             rdfs:range  :AvionicsComponent .
+
+###  operatedBy (Flight -> Airline)
+:operatedBy rdf:type owl:ObjectProperty ;
+            rdfs:domain :Flight ;
+            rdfs:range  :Airline .
+
+###  usesAircraft (Flight -> Aircraft)
+:usesAircraft rdf:type owl:ObjectProperty ;
+              rdfs:domain :Flight ;
+              rdfs:range  :Aircraft .
+
+###  departsFrom (Flight -> Airport)
+:departsFrom rdf:type owl:ObjectProperty ;
+             rdfs:domain :Flight ;
+             rdfs:range  :Airport .
+
+###  arrivesAt (Flight -> Airport)
+:arrivesAt rdf:type owl:ObjectProperty ;
+           rdfs:domain :Flight ;
+           rdfs:range  :Airport .
+
+###  hasRunway (Airport -> Runway)
+:hasRunway rdf:type owl:ObjectProperty ;
+           rdfs:domain :Airport ;
+           rdfs:range  :Runway .
+
+###  usesRunway (Flight -> Runway)
+:usesRunway rdf:type owl:ObjectProperty ;
+            rdfs:domain :Flight ;
+            rdfs:range  :Runway .
+
+###  hasGate (Airport -> Gate)
+:hasGate rdf:type owl:ObjectProperty ;
+         rdfs:domain :Airport ;
+         rdfs:range  :Gate .
+
+###  boardsAtGate (Flight -> Gate)
+:boardsAtGate rdf:type owl:ObjectProperty ;
+              rdfs:domain :Flight ;
+              rdfs:range  :Gate .
+
+###  hasPilot (Flight -> Pilot)
+:hasPilot rdf:type owl:ObjectProperty ;
+          rdfs:domain :Flight ;
+          rdfs:range  :Pilot .
+
+###  hasCabinCrew (Flight -> CabinCrew)
+:hasCabinCrew rdf:type owl:ObjectProperty ;
+              rdfs:domain :Flight ;
+              rdfs:range  :CabinCrew .
+
+###  carriesPassenger (Flight -> Passenger)
+:carriesPassenger rdf:type owl:ObjectProperty ;
+                  rdfs:domain :Flight ;
+                  rdfs:range  :Passenger .
+
+###  basedAt (Aircraft -> Airport)
+:basedAt rdf:type owl:ObjectProperty ;
+         rdfs:domain :Aircraft ;
+         rdfs:range  :Airport .
+
+###  servesAirport (Airline -> Airport)
+:servesAirport rdf:type owl:ObjectProperty ;
+               rdfs:domain :Airline ;
+               rdfs:range  :Airport .
+
+###  memberOfAlliance (Airline -> AirlineAlliance)
+:memberOfAlliance rdf:type owl:ObjectProperty ;
+                  rdfs:domain :Airline ;
+                  rdfs:range  :AirlineAlliance .
+
+###  hasFlightPhase (Flight -> FlightPhase)
+:hasFlightPhase rdf:type owl:ObjectProperty ;
+                rdfs:domain :Flight ;
+                rdfs:range  :FlightPhase .
+
+###  hasMaintenanceEvent (Aircraft -> MaintenanceEvent)
+:hasMaintenanceEvent rdf:type owl:ObjectProperty ;
+                     rdfs:domain :Aircraft ;
+                     rdfs:range  :MaintenanceEvent .
+
+###  locatedInCountry (Airport -> Country)
+:locatedInCountry rdf:type owl:ObjectProperty ;
+                  rdfs:domain :Airport ;
+                  rdfs:range  :Country .
+
+###  employsPilot (Airline -> Pilot)
+:employsPilot rdf:type owl:ObjectProperty ;
+              rdfs:domain :Airline ;
+              rdfs:range  :Pilot .
+
+###  employsCabinCrew (Airline -> CabinCrew)
+:employsCabinCrew rdf:type owl:ObjectProperty ;
+                  rdfs:domain :Airline ;
+                  rdfs:range  :CabinCrew .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  hasRegistration
+:hasRegistration rdf:type owl:DatatypeProperty ,
+                          owl:FunctionalProperty ;
+                 rdfs:domain :Aircraft ;
+                 rdfs:range  xsd:string .
+
+###  hasModelName
+:hasModelName rdf:type owl:DatatypeProperty ;
+              rdfs:domain :Aircraft ;
+              rdfs:range  xsd:string .
+
+###  hasMaxPassengers
+:hasMaxPassengers rdf:type owl:DatatypeProperty ;
+                  rdfs:domain :Aircraft ;
+                  rdfs:range  xsd:integer .
+
+###  hasCruiseSpeedKt
+:hasCruiseSpeedKt rdf:type owl:DatatypeProperty ;
+                  rdfs:domain :Aircraft ;
+                  rdfs:range  xsd:decimal .
+
+###  hasYearOfManufacture
+:hasYearOfManufacture rdf:type owl:DatatypeProperty ;
+                      rdfs:domain :Aircraft ;
+                      rdfs:range  xsd:gYear .
+
+###  hasRangeNm
+:hasRangeNm rdf:type owl:DatatypeProperty ;
+            rdfs:domain :Aircraft ;
+            rdfs:range  xsd:integer .
+
+###  hasMTOWkg (Maximum takeoff weight)
+:hasMTOWkg rdf:type owl:DatatypeProperty ;
+           rdfs:domain :Aircraft ;
+           rdfs:range  xsd:integer .
+
+###  hasIATACode
+:hasIATACode rdf:type owl:DatatypeProperty ;
+             rdfs:domain :Airport ;
+             rdfs:range  xsd:string .
+
+###  hasICAOCode
+:hasICAOCode rdf:type owl:DatatypeProperty ;
+             rdfs:domain :Airport ;
+             rdfs:range  xsd:string .
+
+###  hasCityName
+:hasCityName rdf:type owl:DatatypeProperty ;
+             rdfs:domain :Airport ;
+             rdfs:range  xsd:string .
+
+###  hasCountryCode
+:hasCountryCode rdf:type owl:DatatypeProperty ;
+                rdfs:domain :Country ;
+                rdfs:range  xsd:string .
+
+###  hasRunwayLengthM
+:hasRunwayLengthM rdf:type owl:DatatypeProperty ;
+                  rdfs:domain :Runway ;
+                  rdfs:range  xsd:integer .
+
+###  hasRunwaySurface
+:hasRunwaySurface rdf:type owl:DatatypeProperty ;
+                  rdfs:domain :Runway ;
+                  rdfs:range  xsd:string .
+
+###  hasGateNumber
+:hasGateNumber rdf:type owl:DatatypeProperty ;
+               rdfs:domain :Gate ;
+               rdfs:range  xsd:string .
+
+###  hasFlightNumber
+:hasFlightNumber rdf:type owl:DatatypeProperty ;
+                 rdfs:domain :Flight ;
+                 rdfs:range  xsd:string .
+
+###  hasCallsign
+:hasCallsign rdf:type owl:DatatypeProperty ;
+             rdfs:domain :Flight ;
+             rdfs:range  xsd:string .
+
+###  scheduledDeparture
+:scheduledDeparture rdf:type owl:DatatypeProperty ;
+                    rdfs:domain :Flight ;
+                    rdfs:range  xsd:dateTime .
+
+###  scheduledArrival
+:scheduledArrival rdf:type owl:DatatypeProperty ;
+                  rdfs:domain :Flight ;
+                  rdfs:range  xsd:dateTime .
+
+###  hasScheduledDurationMin
+:hasScheduledDurationMin rdf:type owl:DatatypeProperty ;
+                         rdfs:domain :Flight ;
+                         rdfs:range  xsd:integer .
+
+###  hasCruiseAltitudeFt
+:hasCruiseAltitudeFt rdf:type owl:DatatypeProperty ;
+                     rdfs:domain :Flight ;
+                     rdfs:range  xsd:integer .
+
+###  hasFlightStatus
+:hasFlightStatus rdf:type owl:DatatypeProperty ;
+                 rdfs:domain :Flight ;
+                 rdfs:range  xsd:string .
+
+###  hasAllianceName
+:hasAllianceName rdf:type owl:DatatypeProperty ;
+                 rdfs:domain :AirlineAlliance ;
+                 rdfs:range  xsd:string .
+
+###  hasMaintenanceDate
+:hasMaintenanceDate rdf:type owl:DatatypeProperty ;
+                    rdfs:domain :MaintenanceEvent ;
+                    rdfs:range  xsd:date .
+
+###  hasMaintenanceDescription
+:hasMaintenanceDescription rdf:type owl:DatatypeProperty ;
+                           rdfs:domain :MaintenanceEvent ;
+                           rdfs:range  xsd:string .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  Aircraft hierarchy
+:Aircraft rdf:type owl:Class .
+
+:Airplane rdf:type owl:Class ;
+          rdfs:subClassOf :Aircraft .
+
+:Helicopter rdf:type owl:Class ;
+            rdfs:subClassOf :Aircraft .
+
+:AircraftCategory rdf:type owl:Class .
+
+:JetAircraft rdf:type owl:Class ;
+             rdfs:subClassOf :Airplane .
+
+:PropellerAircraft rdf:type owl:Class ;
+                   rdfs:subClassOf :Airplane .
+
+:CommercialAirplane rdf:type owl:Class ;
+                    rdfs:subClassOf :Airplane .
+
+:PassengerAirplane rdf:type owl:Class ;
+                   rdfs:subClassOf :CommercialAirplane ,
+                                   [ rdf:type owl:Restriction ;
+                                     owl:onProperty :hasComponent ;
+                                     owl:someValuesFrom :Seat
+                                   ] ;
+                   owl:disjointWith :CargoAirplane .
+
+:CargoAirplane rdf:type owl:Class ;
+               rdfs:subClassOf :Airplane .
+
+:NarrowBodyAirplane rdf:type owl:Class ;
+                    rdfs:subClassOf :PassengerAirplane .
+
+:WideBodyAirplane rdf:type owl:Class ;
+                  rdfs:subClassOf :PassengerAirplane .
+
+:RegionalJet rdf:type owl:Class ;
+             rdfs:subClassOf :PassengerAirplane .
+
+###  People and organisations
+:Person rdf:type owl:Class .
+
+:Pilot rdf:type owl:Class ;
+       rdfs:subClassOf :Person .
+
+:CabinCrew rdf:type owl:Class ;
+           rdfs:subClassOf :Person .
+
+:Passenger rdf:type owl:Class ;
+           rdfs:subClassOf :Person .
+
+:Airline rdf:type owl:Class .
+
+:AirlineAlliance rdf:type owl:Class .
+
+:Country rdf:type owl:Class .
+
+###  Airports, infrastructure
+:Airport rdf:type owl:Class .
+
+:Runway rdf:type owl:Class .
+
+:Gate rdf:type owl:Class .
+
+###  Flight and flight types
+:Flight rdf:type owl:Class ;
+        rdfs:subClassOf
+          [ rdf:type owl:Restriction ;
+            owl:onProperty :usesAircraft ;
+            owl:someValuesFrom :Aircraft
+          ] ,
+          [ rdf:type owl:Restriction ;
+            owl:onProperty :departsFrom ;
+            owl:someValuesFrom :Airport
+          ] ,
+          [ rdf:type owl:Restriction ;
+            owl:onProperty :arrivesAt ;
+            owl:someValuesFrom :Airport
+          ] ,
+          [ rdf:type owl:Restriction ;
+            owl:onProperty :hasPilot ;
+            owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onClass :Pilot
+          ] .
+
+:DomesticFlight rdf:type owl:Class ;
+                rdfs:subClassOf :Flight .
+
+:InternationalFlight rdf:type owl:Class ;
+                     rdfs:subClassOf :Flight ;
+                     owl:disjointWith :DomesticFlight .
+
+:ShortHaulFlight rdf:type owl:Class ;
+                 rdfs:subClassOf :Flight .
+
+:LongHaulFlight rdf:type owl:Class ;
+                rdfs:subClassOf :Flight .
+
+###  Flight phases
+:FlightPhase rdf:type owl:Class .
+
+:TaxiPhase rdf:type owl:Class ;
+           rdfs:subClassOf :FlightPhase .
+
+:TakeoffPhase rdf:type owl:Class ;
+              rdfs:subClassOf :FlightPhase .
+
+:ClimbPhase rdf:type owl:Class ;
+            rdfs:subClassOf :FlightPhase .
+
+:CruisePhase rdf:type owl:Class ;
+             rdfs:subClassOf :FlightPhase .
+
+:DescentPhase rdf:type owl:Class ;
+              rdfs:subClassOf :FlightPhase .
+
+:ApproachPhase rdf:type owl:Class ;
+               rdfs:subClassOf :FlightPhase .
+
+:LandingPhase rdf:type owl:Class ;
+              rdfs:subClassOf :FlightPhase .
+
+###  Components, avionics, safety
+:AircraftComponent rdf:type owl:Class .
+
+:Engine rdf:type owl:Class ;
+        rdfs:subClassOf :AircraftComponent .
+
+:JetEngine rdf:type owl:Class ;
+           rdfs:subClassOf :Engine .
+
+:TurbopropEngine rdf:type owl:Class ;
+                 rdfs:subClassOf :Engine .
+
+:Wing rdf:type owl:Class ;
+      rdfs:subClassOf :AircraftComponent .
+
+:Fuselage rdf:type owl:Class ;
+          rdfs:subClassOf :AircraftComponent .
+
+:Tail rdf:type owl:Class ;
+      rdfs:subClassOf :AircraftComponent .
+
+:LandingGear rdf:type owl:Class ;
+             rdfs:subClassOf :AircraftComponent .
+
+:Seat rdf:type owl:Class ;
+      rdfs:subClassOf :AircraftComponent .
+
+:AvionicsComponent rdf:type owl:Class ;
+                   rdfs:subClassOf :AircraftComponent .
+
+:NavigationSystem rdf:type owl:Class ;
+                  rdfs:subClassOf :AvionicsComponent .
+
+:GNSSReceiver rdf:type owl:Class ;
+              rdfs:subClassOf :NavigationSystem .
+
+:INS rdf:type owl:Class ;
+     rdfs:subClassOf :NavigationSystem .
+
+:AutopilotSystem rdf:type owl:Class ;
+                 rdfs:subClassOf :AvionicsComponent .
+
+:CommunicationSystem rdf:type owl:Class ;
+                     rdfs:subClassOf :AvionicsComponent .
+
+:ATCRadio rdf:type owl:Class ;
+          rdfs:subClassOf :CommunicationSystem .
+
+:SafetyEquipment rdf:type owl:Class ;
+                 rdfs:subClassOf :AircraftComponent .
+
+:OxygenMask rdf:type owl:Class ;
+            rdfs:subClassOf :SafetyEquipment .
+
+:LifeVest rdf:type owl:Class ;
+          rdfs:subClassOf :SafetyEquipment .
+
+:EmergencyExit rdf:type owl:Class ;
+               rdfs:subClassOf :SafetyEquipment .
+
+###  Maintenance
+:MaintenanceEvent rdf:type owl:Class .
+
+:ScheduledMaintenance rdf:type owl:Class ;
+                      rdfs:subClassOf :MaintenanceEvent .
+
+:UnscheduledMaintenance rdf:type owl:Class ;
+                        rdfs:subClassOf :MaintenanceEvent .
+
+:LineMaintenance rdf:type owl:Class ;
+                 rdfs:subClassOf :MaintenanceEvent .
+
+:HangarMaintenance rdf:type owl:Class ;
+                   rdfs:subClassOf :MaintenanceEvent .
+
+
+#################################################################
+#    Some equivalences and disjointness for complexity
+#################################################################
+
+###  WideBodyAirplane ≡ PassengerAirplane ⊓ (hasMaxPassengers ≥ 250)
+:WideBodyAirplane owl:equivalentClass
+  [ rdf:type owl:Class ;
+    owl:intersectionOf (
+      :PassengerAirplane
+      [ rdf:type owl:Restriction ;
+        owl:onProperty :hasMaxPassengers ;
+        owl:someValuesFrom [ rdf:type rdfs:Datatype ;
+                             owl:onDatatype xsd:integer ;
+                             owl:withRestrictions ( [ xsd:minInclusive 250 ] )
+                           ]
+      ]
+    )
+  ] .
+
+###  NarrowBodyAirplane ≡ PassengerAirplane ⊓ (hasMaxPassengers ≤ 230)
+:NarrowBodyAirplane owl:equivalentClass
+  [ rdf:type owl:Class ;
+    owl:intersectionOf (
+      :PassengerAirplane
+      [ rdf:type owl:Restriction ;
+        owl:onProperty :hasMaxPassengers ;
+        owl:someValuesFrom [ rdf:type rdfs:Datatype ;
+                             owl:onDatatype xsd:integer ;
+                             owl:withRestrictions ( [ xsd:maxInclusive 230 ] )
+                           ]
+      ]
+    )
+  ] .
+
+###  LongHaulFlight ≡ Flight ⊓ (hasScheduledDurationMin ≥ 360)
+:LongHaulFlight owl:equivalentClass
+  [ rdf:type owl:Class ;
+    owl:intersectionOf (
+      :Flight
+      [ rdf:type owl:Restriction ;
+        owl:onProperty :hasScheduledDurationMin ;
+        owl:someValuesFrom [ rdf:type rdfs:Datatype ;
+                             owl:onDatatype xsd:integer ;
+                             owl:withRestrictions ( [ xsd:minInclusive 360 ] )
+                           ]
+      ]
+    )
+  ] .
+
+###  ShortHaulFlight ≡ Flight ⊓ (hasScheduledDurationMin ≤ 180)
+:ShortHaulFlight owl:equivalentClass
+  [ rdf:type owl:Class ;
+    owl:intersectionOf (
+      :Flight
+      [ rdf:type owl:Restriction ;
+        owl:onProperty :hasScheduledDurationMin ;
+        owl:someValuesFrom [ rdf:type rdfs:Datatype ;
+                             owl:onDatatype xsd:integer ;
+                             owl:withRestrictions ( [ xsd:maxInclusive 180 ] )
+                           ]
+      ]
+    )
+  ] .
+
+###  Disjoint main categories  (FIXED)
+[] rdf:type owl:AllDisjointClasses ;
+   owl:members ( :PassengerAirplane
+                 :CargoAirplane
+                 :Helicopter
+               ) .
+
+
+#################################################################
+#    Individuals
+#################################################################
+
+###  Countries
+:KR rdf:type owl:NamedIndividual , :Country ;
+    :hasCountryCode "KR" .
+
+:JP rdf:type owl:NamedIndividual , :Country ;
+    :hasCountryCode "JP" .
+
+:US rdf:type owl:NamedIndividual , :Country ;
+    :hasCountryCode "US" .
+
+
+###  Airports
+:RKSI rdf:type owl:NamedIndividual ,
+               :Airport ;
+      rdfs:label "Incheon International Airport" ;
+      :hasIATACode "ICN" ;
+      :hasICAOCode "RKSI" ;
+      :hasCityName "Incheon" ;
+      :locatedInCountry :KR .
+
+:RJTT rdf:type owl:NamedIndividual ,
+               :Airport ;
+      rdfs:label "Tokyo Haneda Airport" ;
+      :hasIATACode "HND" ;
+      :hasICAOCode "RJTT" ;
+      :hasCityName "Tokyo" ;
+      :locatedInCountry :JP .
+
+:KJFK rdf:type owl:NamedIndividual ,
+               :Airport ;
+      rdfs:label "John F. Kennedy International Airport" ;
+      :hasIATACode "JFK" ;
+      :hasICAOCode "KJFK" ;
+      :hasCityName "New York" ;
+      :locatedInCountry :US .
+
+
+###  Runways
+:ICN_Runway_34 rdf:type owl:NamedIndividual ,
+                        :Runway ;
+               rdfs:label "ICN Runway 34" ;
+               :hasRunwayLengthM 3750 ;
+               :hasRunwaySurface "Asphalt" .
+
+:ICN_Runway_15 rdf:type owl:NamedIndividual ,
+                        :Runway ;
+               rdfs:label "ICN Runway 15" ;
+               :hasRunwayLengthM 3750 ;
+               :hasRunwaySurface "Concrete" .
+
+:RKSI :hasRunway :ICN_Runway_34 , :ICN_Runway_15 .
+
+:HND_Runway_34L rdf:type owl:NamedIndividual ,
+                         :Runway ;
+                rdfs:label "HND Runway 34L" ;
+                :hasRunwayLengthM 3000 ;
+                :hasRunwaySurface "Asphalt" .
+
+:RJTT :hasRunway :HND_Runway_34L .
+
+:JFK_Runway_04L rdf:type owl:NamedIndividual ,
+                         :Runway ;
+                rdfs:label "JFK Runway 04L" ;
+                :hasRunwayLengthM 3460 ;
+                :hasRunwaySurface "Asphalt" .
+
+:KJFK :hasRunway :JFK_Runway_04L .
+
+
+###  Gates
+:ICN_Gate_26 rdf:type owl:NamedIndividual ,
+                      :Gate ;
+             :hasGateNumber "26" .
+
+:HND_Gate_112 rdf:type owl:NamedIndividual ,
+                       :Gate ;
+              :hasGateNumber "112" .
+
+:JFK_Gate_5 rdf:type owl:NamedIndividual ,
+                     :Gate ;
+            :hasGateNumber "5" .
+
+:RKSI :hasGate :ICN_Gate_26 .
+:RJTT :hasGate :HND_Gate_112 .
+:KJFK :hasGate :JFK_Gate_5 .
+
+
+###  Airline alliances
+:SkyTeam rdf:type owl:NamedIndividual ,
+                  :AirlineAlliance ;
+         :hasAllianceName "SkyTeam" .
+
+:StarAlliance rdf:type owl:NamedIndividual ,
+                       :AirlineAlliance ;
+              :hasAllianceName "Star Alliance" .
+
+:Oneworld rdf:type owl:NamedIndividual ,
+                   :AirlineAlliance ;
+          :hasAllianceName "Oneworld" .
+
+
+###  Airlines
+:KAL rdf:type owl:NamedIndividual ,
+              :Airline ;
+     rdfs:label "Korean Air" ;
+     :memberOfAlliance :SkyTeam ;
+     :servesAirport :RKSI , :RJTT , :KJFK .
+
+:JAL rdf:type owl:NamedIndividual ,
+              :Airline ;
+     rdfs:label "Japan Airlines" ;
+     :memberOfAlliance :Oneworld ;
+     :servesAirport :RJTT , :RKSI .
+
+:DLH rdf:type owl:NamedIndividual ,
+              :Airline ;
+     rdfs:label "Lufthansa" ;
+     :memberOfAlliance :StarAlliance ;
+     :servesAirport :KJFK .
+
+
+###  Aircraft HL1234 (narrow-body passenger jet)
+:HL1234 rdf:type owl:NamedIndividual ,
+                 :NarrowBodyAirplane , :JetAircraft ;
+        rdfs:label "HL1234 Boeing 737-800" ;
+        :hasModelName "Boeing 737-800" ;
+        :hasRegistration "HL1234" ;
+        :hasMaxPassengers 189 ;
+        :hasCruiseSpeedKt "450.0"^^xsd:decimal ;
+        :hasYearOfManufacture "2012"^^xsd:gYear ;
+        :hasRangeNm 2935 ;
+        :hasMTOWkg 79015 ;
+        :basedAt :RKSI ;
+        :hasEngine :HL1234_Engine1 ,
+                   :HL1234_Engine2 ;
+        :hasComponent :HL1234_WingLeft ,
+                      :HL1234_WingRight ,
+                      :HL1234_Fuselage ,
+                      :HL1234_Tail ,
+                      :HL1234_MainGear ,
+                      :HL1234_Seat1A ,
+                      :HL1234_Seat1B ,
+                      :HL1234_OxygenMasks ,
+                      :HL1234_LifeVests ;
+        :hasNavigationSystem :HL1234_GNSS , :HL1234_INS ;
+        :hasAvionics :HL1234_Autopilot , :HL1234_ATCRadio .
+
+:HL1234_Engine1 rdf:type owl:NamedIndividual , :JetEngine .
+:HL1234_Engine2 rdf:type owl:NamedIndividual , :JetEngine .
+:HL1234_WingLeft rdf:type owl:NamedIndividual , :Wing .
+:HL1234_WingRight rdf:type owl:NamedIndividual , :Wing .
+:HL1234_Fuselage rdf:type owl:NamedIndividual , :Fuselage .
+:HL1234_Tail rdf:type owl:NamedIndividual , :Tail .
+:HL1234_MainGear rdf:type owl:NamedIndividual , :LandingGear .
+:HL1234_Seat1A rdf:type owl:NamedIndividual , :Seat .
+:HL1234_Seat1B rdf:type owl:NamedIndividual , :Seat .
+:HL1234_OxygenMasks rdf:type owl:NamedIndividual , :OxygenMask .
+:HL1234_LifeVests rdf:type owl:NamedIndividual , :LifeVest .
+:HL1234_GNSS rdf:type owl:NamedIndividual , :GNSSReceiver .
+:HL1234_INS rdf:type owl:NamedIndividual , :INS .
+:HL1234_Autopilot rdf:type owl:NamedIndividual , :AutopilotSystem .
+:HL1234_ATCRadio rdf:type owl:NamedIndividual , :ATCRadio .
+
+
+###  Wide-body long-haul aircraft
+:HL7777 rdf:type owl:NamedIndividual ,
+                 :WideBodyAirplane , :JetAircraft ;
+        rdfs:label "HL7777 Boeing 777-300ER" ;
+        :hasModelName "Boeing 777-300ER" ;
+        :hasRegistration "HL7777" ;
+        :hasMaxPassengers 320 ;
+        :hasCruiseSpeedKt "480.0"^^xsd:decimal ;
+        :hasYearOfManufacture "2018"^^xsd:gYear ;
+        :hasRangeNm 7370 ;
+        :hasMTOWkg 351500 ;
+        :basedAt :RKSI .
+
+
+###  Cargo aircraft
+:N123FX rdf:type owl:NamedIndividual ,
+                 :CargoAirplane , :JetAircraft ;
+        rdfs:label "N123FX Boeing 747-400F" ;
+        :hasModelName "Boeing 747-400F" ;
+        :hasRegistration "N123FX" ;
+        :hasMaxPassengers 0 ;
+        :hasCruiseSpeedKt "485.0"^^xsd:decimal ;
+        :hasYearOfManufacture "2005"^^xsd:gYear ;
+        :hasRangeNm 4500 ;
+        :hasMTOWkg 396000 ;
+        :basedAt :KJFK .
+
+
+###  Pilots and cabin crew
+:CaptainKim rdf:type owl:NamedIndividual ,
+                     :Pilot ;
+            rdfs:label "Captain Kim" .
+
+:FirstOfficerLee rdf:type owl:NamedIndividual ,
+                          :Pilot ;
+                 rdfs:label "First Officer Lee" .
+
+:FA_Park rdf:type owl:NamedIndividual ,
+                  :CabinCrew ;
+         rdfs:label "Flight Attendant Park" .
+
+:FA_Choi rdf:type owl:NamedIndividual ,
+                  :CabinCrew ;
+         rdfs:label "Flight Attendant Choi" .
+
+:KAL :employsPilot :CaptainKim , :FirstOfficerLee ;
+     :employsCabinCrew :FA_Park , :FA_Choi .
+
+
+###  Passengers
+:Passenger_Lee rdf:type owl:NamedIndividual ,
+                        :Passenger ;
+               rdfs:label "Passenger Lee" .
+
+:Passenger_Sato rdf:type owl:NamedIndividual ,
+                         :Passenger ;
+                rdfs:label "Passenger Sato" .
+
+:Passenger_Smith rdf:type owl:NamedIndividual ,
+                          :Passenger ;
+                 rdfs:label "Passenger Smith" .
+
+
+###  Flights
+:KE123 rdf:type owl:NamedIndividual ,
+                :InternationalFlight ;
+       rdfs:label "KE123 ICN → HND" ;
+       :hasFlightNumber "KE123" ;
+       :hasCallsign "KAL123" ;
+       :operatedBy :KAL ;
+       :usesAircraft :HL1234 ;
+       :departsFrom :RKSI ;
+       :arrivesAt :RJTT ;
+       :usesRunway :ICN_Runway_34 ;
+       :boardsAtGate :ICN_Gate_26 ;
+       :hasPilot :CaptainKim , :FirstOfficerLee ;
+       :hasCabinCrew :FA_Park , :FA_Choi ;
+       :carriesPassenger :Passenger_Lee , :Passenger_Sato ;
+       :scheduledDeparture "2025-03-01T09:30:00"^^xsd:dateTime ;
+       :scheduledArrival "2025-03-01T11:50:00"^^xsd:dateTime ;
+       :hasScheduledDurationMin 140 ;
+       :hasCruiseAltitudeFt 36000 ;
+       :hasFlightStatus "Scheduled" ;
+       :hasFlightPhase :KE123_Taxi , :KE123_Takeoff , :KE123_Climb ,
+                       :KE123_Cruise , :KE123_Descent , :KE123_Approach ,
+                       :KE123_Landing .
+
+:KE085 rdf:type owl:NamedIndividual ,
+                :LongHaulFlight , :InternationalFlight ;
+       rdfs:label "KE085 ICN → JFK" ;
+       :hasFlightNumber "KE085" ;
+       :hasCallsign "KAL85" ;
+       :operatedBy :KAL ;
+       :usesAircraft :HL7777 ;
+       :departsFrom :RKSI ;
+       :arrivesAt :KJFK ;
+       :usesRunway :ICN_Runway_15 ;
+       :boardsAtGate :ICN_Gate_26 ;
+       :scheduledDeparture "2025-03-02T10:40:00"^^xsd:dateTime ;
+       :scheduledArrival "2025-03-02T10:50:00"^^xsd:dateTime ;
+       :hasScheduledDurationMin 840 ;
+       :hasCruiseAltitudeFt 39000 ;
+       :hasFlightStatus "Scheduled" .
+
+:JL523 rdf:type owl:NamedIndividual ,
+               :DomesticFlight , :ShortHaulFlight ;
+       rdfs:label "JL523 HND → CTS" ;
+       :hasFlightNumber "JL523" ;
+       :operatedBy :JAL ;
+       :departsFrom :RJTT ;
+       :scheduledDeparture "2025-03-05T07:00:00"^^xsd:dateTime ;
+       :hasScheduledDurationMin 95 ;
+       :hasFlightStatus "Scheduled" .
+
+
+###  Flight phases for KE123
+:KE123_Taxi rdf:type owl:NamedIndividual , :TaxiPhase .
+:KE123_Takeoff rdf:type owl:NamedIndividual , :TakeoffPhase .
+:KE123_Climb rdf:type owl:NamedIndividual , :ClimbPhase .
+:KE123_Cruise rdf:type owl:NamedIndividual , :CruisePhase .
+:KE123_Descent rdf:type owl:NamedIndividual , :DescentPhase .
+:KE123_Approach rdf:type owl:NamedIndividual , :ApproachPhase .
+:KE123_Landing rdf:type owl:NamedIndividual , :LandingPhase .
+
+
+###  Maintenance events
+:HL1234_Maint_2025_01 rdf:type owl:NamedIndividual ,
+                               :ScheduledMaintenance , :LineMaintenance ;
+                      :hasMaintenanceDate "2025-01-10"^^xsd:date ;
+                      :hasMaintenanceDescription "A-check, engine oil and filter change" .
+
+:HL1234 :hasMaintenanceEvent :HL1234_Maint_2025_01 .
+
+:HL7777_Maint_2025_02 rdf:type owl:NamedIndividual ,
+                               :UnscheduledMaintenance , :HangarMaintenance ;
+                      :hasMaintenanceDate "2025-02-14"^^xsd:date ;
+                      :hasMaintenanceDescription "Replaced faulty hydraulic pump" .
+
+:HL7777 :hasMaintenanceEvent :HL7777_Maint_2025_02 .
+
+
+#################################################################
+#    Optional: Example SWRL rule (long-haul classification)
+#################################################################
+
+:fl rdf:type swrl:Variable .
+:d rdf:type swrl:Variable .
+
+[ rdf:type swrl:Imp ;
+  swrla:isRuleEnabled "true"^^xsd:boolean ;
+  rdfs:label "LongHaulRule"^^xsd:string ;
+  swrl:body [ rdf:type swrl:AtomList ;
+              rdf:first [ rdf:type swrl:IndividualPropertyAtom ;
+                          swrl:propertyPredicate :hasScheduledDurationMin ;
+                          swrl:argument1 :fl ;
+                          swrl:argument2 :d
+                        ] ;
+              rdf:rest [ rdf:type swrl:AtomList ;
+                         rdf:first [ rdf:type swrl:BuiltinAtom ;
+                                     swrl:builtin swrlb:greaterThanOrEqual ;
+                                     swrl:arguments ( :d "360"^^xsd:integer )
+                                   ] ;
+                         rdf:rest rdf:nil
+                       ]
+            ] ;
+  swrl:head [ rdf:type swrl:AtomList ;
+              rdf:first [ rdf:type swrl:ClassAtom ;
+                          swrl:classPredicate :LongHaulFlight ;
+                          swrl:argument1 :fl
+                        ] ;
+              rdf:rest rdf:nil
+            ]
+] .
+
+###  Generated for airplane ontology example
+
+
